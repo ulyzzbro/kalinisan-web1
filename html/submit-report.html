@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kalinisan - Submit Report</title>
+    <link rel="stylesheet" href="../css/style.css?v=20261206-notification-badge-1">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+
+<body>
+
+    <div class="app-container">
+
+        <aside class="sidebar">
+
+            
+            <div class="sidebar-logo">
+                <img src="../assets/logokalinisan.png" alt="Kalinisan Logo">
+                <div class="brand-text">
+                    <h2>KALINISAN</h2>
+                    <p>Tayo ang Solusyon!</p>
+                </div>
+            </div>
+
+            
+            <nav class="sidebar-nav">
+                <p class="nav-heading">MAIN MENU</p>
+                <a href="index.html" class="nav-link">
+                    <i data-lucide="layout-dashboard"></i>
+                    <span>Dashboard</span>
+                </a>
+                <a href="my-reports.html" class="nav-link">
+                    <i data-lucide="clipboard-list"></i>
+                    <span>My Reports</span>
+                </a>
+                <a href="cleanup-activities.html" class="nav-link">
+                    <i data-lucide="sprout"></i>
+                    <span>Cleanup Activities</span>
+                </a>
+                <a href="schedule.html" class="nav-link">
+                    <i data-lucide="calendar-days"></i>
+                    <span>Collection Schedule</span>
+                </a>
+                <a href="waste-guide.html" class="nav-link">
+                    <i data-lucide="recycle"></i>
+                    <span>Waste Segregation Guide</span>
+                </a>
+                <a href="announcements.html" class="nav-link">
+                    <i data-lucide="megaphone"></i>
+                    <span>Announcements</span>
+                </a>
+                <a href="notifications.html" class="nav-link">
+                    <i data-lucide="bell"></i>
+                    <span>Notifications</span>
+                </a>
+            </nav>
+
+            
+            <div class="sidebar-account">
+                <p class="nav-heading">ACCOUNT</p>
+                <a href="profile.html" class="nav-link">
+                    <i data-lucide="user-round"></i>
+                    <span>My Profile</span>
+                </a>
+                <a href="settings.html" class="nav-link">
+                    <i data-lucide="settings"></i>
+                    <span>Settings</span>
+                </a>
+                <a href="login.html" class="nav-link logout">
+                    <i data-lucide="log-out"></i>
+                    <span>Logout</span>
+                </a>
+            </div>
+
+        </aside>
+
+        
+        <main class="main-content">
+
+            <div class="dashboard-header">
+                <div class="welcome-text">
+                    <h1>Submit a Report</h1>
+                    <p>Tell the barangay about a waste or cleanliness problem.</p>
+                </div>
+            </div>
+
+            <div class="report-workspace">
+                <form class="content-card form submit-report-form" action="my-reports.html" method="get" enctype="multipart/form-data">
+                    <div class="report-form-heading">
+                        <div>
+                            <span class="report-eyebrow">COMMUNITY REPORT</span>
+                            <h2>Help us keep Calero clean</h2>
+                            <p>Share where the issue is and what you noticed. It only takes a few steps.</p>
+                        </div>
+                        <span class="report-time"><i data-lucide="clock-3"></i> About 2 minutes</span>
+                    </div>
+
+                    <div class="report-progress-heading"><span>YOUR PROGRESS</span><strong id="report-progress-status" aria-live="polite">Place a pin to get started</strong></div>
+                    <div class="report-progress" aria-label="Report completion">
+                        <div class="report-progress-step" id="report-step-location">
+                            <span class="report-step-number">1</span>
+                            <span><strong>Location</strong><small>Pin the spot</small></span>
+                        </div>
+                        <div class="report-progress-step" id="report-step-details">
+                            <span class="report-step-number">2</span>
+                            <span><strong>Details</strong><small>Describe the issue</small></span>
+                        </div>
+                        <div class="report-progress-step" id="report-step-photos">
+                            <span class="report-step-number">3</span>
+                            <span><strong>Photos</strong><small>Optional evidence</small></span>
+                        </div>
+                    </div>
+
+                    <section class="report-section">
+                        <div class="report-section-heading">
+                            <span class="report-section-icon"><i data-lucide="map-pin"></i></span>
+                            <div>
+                                <span class="report-section-kicker">STEP 1</span>
+                                <h3>Where is the issue?</h3>
+                                <p>Drop a pin near the waste or cleanliness problem.</p>
+                            </div>
+                        </div>
+                        <button type="button" class="address-picker-toggle report-map-toggle" id="open-report-map" aria-expanded="false" aria-controls="report-map-panel">Pick on map</button>
+                        <div id="report-map-panel" class="report-map-panel" hidden>
+                            <div class="report-map-frame">
+                                <div id="report-map" class="report-map" role="application" aria-label="OpenStreetMap map to select report location"></div>
+                                <button type="button" class="report-map-reset" id="reset-report-map" aria-label="Reset map view to Calero">
+                                    <i data-lucide="locate-fixed"></i>
+                                    <span>Reset map</span>
+                                </button>
+                            </div>
+                            <p id="map-status" class="map-status is-checking" role="status" aria-live="polite"><i data-lucide="loader-circle"></i><span id="map-status-text">Loading map...</span></p>
+                        </div>
+                        <label for="location-display">Map-identified address</label>
+                        <input type="text" id="location-display" placeholder="Your selected address will appear here" readonly>
+                        <input type="hidden" id="location" name="location">
+                        <input type="hidden" id="latitude" name="latitude">
+                        <input type="hidden" id="longitude" name="longitude">
+                        <p class="report-hint">The address check is approximate and is not an official barangay boundary.</p>
+                    </section>
+
+                    <section class="report-section">
+                        <div class="report-section-heading">
+                            <span class="report-section-icon"><i data-lucide="clipboard-pen-line"></i></span>
+                            <div>
+                                <span class="report-section-kicker">STEP 2</span>
+                                <h3>Tell us what happened</h3>
+                                <p>A few details help the barangay respond.</p>
+                            </div>
+                        </div>
+                        <label for="category">Issue category</label>
+                        <select id="category" name="category">
+                            <option>Litter</option>
+                            <option>Overflowing Trash Bin</option>
+                            <option>Clogged Drain</option>
+                            <option>Illegal Dumping</option>
+                            <option>Uncollected Garbage</option>
+                            <option>Other</option>
+                        </select>
+                        <label for="description">Description</label>
+                        <textarea id="description" name="description" rows="4" placeholder="What did you see? Include helpful details such as the amount of waste or how long it has been there." required></textarea>
+                    </section>
+
+                    <section class="report-section photo-section">
+                        <div class="report-section-heading">
+                            <span class="report-section-icon"><i data-lucide="image-plus"></i></span>
+                            <div>
+                                <span class="report-section-kicker">STEP 3 · OPTIONAL</span>
+                                <h3>Add a photo</h3>
+                                <p>Gemini can identify the visible issue and suggest a possible solution.</p>
+                            </div>
+                        </div>
+                        <label id="photo-dropzone" for="photos" class="photo-dropzone">
+                            <input type="file" id="photos" name="photos[]" accept="image/jpeg,image/png,image/webp" multiple aria-describedby="photo-help">
+                            <span class="dropzone-icon"><i data-lucide="upload-cloud"></i></span>
+                            <span class="dropzone-copy"><strong>Drop your photos here</strong><span>or click to browse your device</span></span>
+                            <span class="dropzone-types">JPG, PNG or WebP · Up to 5 photos · 5 MB each</span>
+                        </label>
+                        <p id="photo-selection-error" class="photo-selection-error" role="alert" hidden></p>
+                        <div class="photo-selection-heading">
+                            <p id="photo-help" class="report-hint">Clear photos help the AI make a more useful suggestion.</p>
+                            <span id="photo-count" class="photo-count" hidden></span>
+                        </div>
+                        <div id="photo-preview-list" class="photo-preview-list" aria-live="polite"></div>
+                        <section id="photo-analysis" class="photo-analysis" aria-live="polite" aria-busy="false" hidden>
+                            <div class="analysis-heading">
+                                <span class="analysis-sparkle"><i data-lucide="sparkles"></i></span>
+                                <div><h3>Photo insights</h3><span class="analysis-provider">Gemini AI suggestion</span></div>
+                            </div>
+                            <p id="photo-analysis-status" class="analysis-status" role="status">Analysis will appear here.</p>
+                            <button id="retry-photo-analysis" type="button" class="btn" hidden><i data-lucide="rotate-ccw"></i> Try again</button>
+                            <div id="photo-analysis-result" class="analysis-result" hidden>
+                                <div class="analysis-category">
+                                    <span>Best overall category</span>
+                                    <strong id="photo-analysis-category"></strong>
+                                    <button id="use-suggested-category" type="button" class="btn">Use this category</button>
+                                </div>
+                                <div id="photo-analysis-results" class="photo-analysis-list"></div>
+                            </div>
+                            <p class="analysis-disclaimer">AI suggestions can be inaccurate. Please review them before submitting.</p>
+                        </section>
+                    </section>
+
+                    <input type="hidden" name="analysis_token" id="analysis-token">
+                    <div class="report-submit-row">
+                        <span><i data-lucide="shield-check"></i> Your report helps the community respond.</span>
+                        <button type="submit" class="report-btn" disabled><i data-lucide="send"></i> Submit report</button>
+                    </div>
+                </form>
+
+                <aside class="report-side-panel">
+                    <div class="report-side-card">
+                        <span class="side-card-icon"><i data-lucide="heart-handshake"></i></span>
+                        <h3>What happens next?</h3>
+                        <ol class="next-steps">
+                            <li><span>1</span><p>Your report is sent to the barangay.</p></li>
+                            <li><span>2</span><p>The team reviews the location and details.</p></li>
+                            <li><span>3</span><p>You can track progress in <strong>My Reports</strong>.</p></li>
+                        </ol>
+                    </div>
+                    <div class="report-side-card photo-tip-card">
+                        <span class="side-card-icon"><i data-lucide="camera"></i></span>
+                        <h3>Tips for a helpful photo</h3>
+                        <p>Take a clear, well-lit photo from a safe distance. Avoid including people or private information.</p>
+                        <div class="ai-note"><i data-lucide="sparkles"></i><span>AI offers suggestions only. Your report is reviewed by the barangay.</span></div>
+                    </div>
+                </aside>
+            </div>
+
+        </main>
+
+    </div>
+
+    <script>
+        lucide.createIcons();
+    </script>
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" defer></script>
+    <script src="app.js?v=20261206-notification-badge-1" defer></script>
+</body>
+</html>

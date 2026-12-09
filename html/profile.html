@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kalinisan - My Profile</title>
+    <link rel="stylesheet" href="../css/style.css?v=20261206-notification-badge-1">
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+
+<body class="profile-page">
+
+    <div class="app-container">
+
+        <aside class="sidebar">
+
+            
+            <div class="sidebar-logo">
+                <img src="../assets/logokalinisan.png" alt="Kalinisan Logo">
+                <div class="brand-text">
+                    <h2>KALINISAN</h2>
+                    <p>Tayo ang Solusyon!</p>
+                </div>
+            </div>
+
+            
+            <nav class="sidebar-nav">
+                <p class="nav-heading">MAIN MENU</p>
+                <a href="index.html" class="nav-link">
+                    <i data-lucide="layout-dashboard"></i>
+                    <span>Dashboard</span>
+                </a>
+                <a href="my-reports.html" class="nav-link">
+                    <i data-lucide="clipboard-list"></i>
+                    <span>My Reports</span>
+                </a>
+                <a href="cleanup-activities.html" class="nav-link">
+                    <i data-lucide="sprout"></i>
+                    <span>Cleanup Activities</span>
+                </a>
+                <a href="schedule.html" class="nav-link">
+                    <i data-lucide="calendar-days"></i>
+                    <span>Collection Schedule</span>
+                </a>
+                <a href="waste-guide.html" class="nav-link">
+                    <i data-lucide="recycle"></i>
+                    <span>Waste Segregation Guide</span>
+                </a>
+                <a href="announcements.html" class="nav-link">
+                    <i data-lucide="megaphone"></i>
+                    <span>Announcements</span>
+                </a>
+                <a href="notifications.html" class="nav-link">
+                    <i data-lucide="bell"></i>
+                    <span>Notifications</span>
+                </a>
+            </nav>
+
+            
+            <div class="sidebar-account">
+                <p class="nav-heading">ACCOUNT</p>
+                <a href="profile.html" class="nav-link active">
+                    <i data-lucide="user-round"></i>
+                    <span>My Profile</span>
+                </a>
+                <a href="settings.html" class="nav-link">
+                    <i data-lucide="settings"></i>
+                    <span>Settings</span>
+                </a>
+                <a href="login.html" class="nav-link logout">
+                    <i data-lucide="log-out"></i>
+                    <span>Logout</span>
+                </a>
+            </div>
+
+        </aside>
+
+        
+        <main class="main-content">
+
+            <div class="dashboard-header">
+                <div class="welcome-text">
+                    <h1>My Profile</h1>
+                    <p>Your account, all in one place.</p>
+                </div>
+            </div>
+
+            <section class="profile-hero" aria-label="Account overview">
+                <form class="profile-photo-form" action="profile.html" method="post" enctype="multipart/form-data">
+                    <input class="profile-file-input" type="file" id="profile-photo-file" name="avatar" accept="image/jpeg,image/png,image/webp" aria-describedby="profile-photo-hint">
+                </form>
+                <label class="profile-avatar profile-avatar-trigger" id="profile-avatar" for="profile-photo-file" aria-label="Choose a profile photo" title="Click to change your profile photo">
+                    <img id="profile-photo-image" alt="" hidden>
+                    <span class="profile-avatar-initials" id="profile-avatar-initials">K</span>
+                    <span class="profile-avatar-camera"><i data-lucide="camera"></i></span>
+                </label>
+                <div class="profile-identity">
+                    <p class="profile-eyebrow">RESIDENT ACCOUNT</p>
+                    <h2 id="profile-display-name">Your profile</h2>
+                    <p id="profile-display-username">@username</p>
+                    <p class="profile-photo-hint" id="profile-photo-hint">Click your avatar to change it · JPEG, PNG or WebP up to 5 MB</p>
+                </div>
+            </section>
+
+            <section class="dashboard-stats">
+                <div class="stat-card">
+                    <div class="stat-icon green">
+                        <i data-lucide="clipboard-list"></i>
+                    </div>
+                    <div>
+                        <p>Reports Submitted</p>
+                        <h2>0</h2>
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon purple">
+                        <i data-lucide="calendar-days"></i>
+                    </div>
+                    <div>
+                        <p>Events Joined</p>
+                        <h2>0</h2>
+                    </div>
+                </div>
+            </section>
+
+            <form class="content-card form profile-form" action="profile.html" method="get">
+                <div class="profile-form-heading">
+                    <div class="profile-form-icon"><i data-lucide="user-round-pen"></i></div>
+                    <div>
+                        <h2>Personal information</h2>
+                        <p>Update the details associated with your account.</p>
+                    </div>
+                </div>
+                <div class="profile-fields">
+                    <div class="profile-field">
+                        <label for="fullname">Full name</label>
+                        <input type="text" id="fullname" name="fullname" autocomplete="name" required>
+                    </div>
+                    <div class="profile-field">
+                        <label for="username">Username</label>
+                        <input type="text" id="username" name="username" maxlength="40" autocomplete="username" required>
+                    </div>
+                    <div class="profile-field">
+                        <label for="mobile">Mobile number</label>
+                        <input type="tel" id="mobile" name="mobile" autocomplete="tel" required>
+                    </div>
+                    <div class="profile-field">
+                        <label for="email">Email address</label>
+                        <input type="email" id="email" name="email" autocomplete="email" required>
+                    </div>
+                    <div class="profile-field profile-field-full">
+                        <label for="address">Address</label>
+                        <div class="address-picker">
+                            <div class="address-picker-controls">
+                                <input type="text" id="address" name="address" autocomplete="street-address" required>
+                                <button type="button" class="address-picker-toggle" aria-expanded="false">Pick on map</button>
+                            </div>
+                            <div class="address-picker-panel" hidden>
+                                <div class="address-picker-map" role="application" aria-label="Map centered on Barangay Calero to select your address"></div>
+                                <p class="address-picker-status" role="status" aria-live="polite">Click the map to pin an address in Barangay Calero, Jose Panganiban.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="profile-form-actions">
+                    <p><i data-lucide="info"></i> Changes are saved to your account when you submit.</p>
+                    <button type="submit" class="report-btn"><i data-lucide="save"></i> Save changes</button>
+                </div>
+            </form>
+
+        </main>
+
+    </div>
+
+    <script>
+        lucide.createIcons();
+    </script>
+    <script src="app.js?v=20261206-notification-badge-1" defer></script>
+</body>
+</html>

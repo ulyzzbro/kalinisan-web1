@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kalinisan - Admin Settings</title>
+    <link rel="stylesheet" href="../css/style.css?v=20261206-admin-sidebar-3">
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+
+<body class="admin-settings-page">
+
+    <div class="app-container">
+
+        <aside class="sidebar">
+            <div class="sidebar-logo">
+                <img src="../assets/logokalinisan.png" alt="Kalinisan Logo">
+                <div class="brand-text">
+                    <h2>KALINISAN</h2>
+                    <p>Tayo ang Solusyon!</p>
+                </div>
+            </div>
+
+            <nav class="sidebar-nav">
+                <p class="nav-heading">ADMIN MENU</p>
+                <a href="admin-dashboard.html" class="nav-link">
+                    <i data-lucide="layout-dashboard"></i>
+                    <span>Dashboard</span>
+                </a>
+                <a href="admin-reports.html" class="nav-link">
+                    <i data-lucide="clipboard-list"></i>
+                    <span>Reports</span>
+                </a>
+                <a href="admin-announcements.html" class="nav-link">
+                    <i data-lucide="megaphone"></i>
+                    <span>Announcements</span>
+                </a>
+                <a href="admin-schedule.html" class="nav-link">
+                    <i data-lucide="calendar-days"></i>
+                    <span>Collection Schedule</span>
+                </a>
+                <a href="admin-users.html" class="nav-link">
+                    <i data-lucide="users-round"></i>
+                    <span>Manage Accounts</span>
+                </a>
+            </nav>
+
+            <div class="sidebar-account admin-sidebar-account">
+                <p class="nav-heading">ACCOUNT</p>
+                <a href="admin-profile.html" class="nav-link">
+                    <i data-lucide="user-round"></i>
+                    <span>My Profile</span>
+                </a>
+                <a href="admin-settings.html" class="nav-link active">
+                    <i data-lucide="settings"></i>
+                    <span>Settings</span>
+                </a>
+                <a href="login.html" class="nav-link logout">
+                    <i data-lucide="log-out"></i>
+                    <span>Logout</span>
+                </a>
+            </div>
+        </aside>
+
+        <main class="main-content">
+            <div class="dashboard-header">
+                <div class="welcome-text">
+                    <h1>Settings</h1>
+                    <p>Manage your account, appearance, and accessibility.</p>
+                </div>
+            </div>
+
+            <form id="user-preferences-form" class="settings-form" action="admin-settings.html" method="post">
+                <section class="content-card settings-card settings-display">
+                    <div>
+                        <h2>Appearance</h2>
+                        <p class="muted">Choose a theme for this browser.</p>
+                    </div>
+                    <div class="settings-select">
+                        <label for="settings-theme">Theme</label>
+                        <select id="settings-theme" name="theme">
+                            <option value="light">Light</option>
+                            <option value="dark">Dark</option>
+                        </select>
+                    </div>
+                </section>
+
+                <section class="content-card settings-card settings-display">
+                    <div>
+                        <h2>Accessibility</h2>
+                        <p class="muted">Adjust text size across the site.</p>
+                    </div>
+                    <div class="settings-select">
+                        <label for="settings-text-size">Text size</label>
+                        <select id="settings-text-size" name="text_size">
+                            <option value="normal">Standard</option>
+                            <option value="large">Large</option>
+                        </select>
+                    </div>
+                </section>
+
+                <p id="settings-feedback" class="settings-feedback" role="status" aria-live="polite" hidden></p>
+            </form>
+
+            <form id="password-form" class="content-card form settings-password-form" action="admin-settings.html" method="post">
+                <h2>Password &amp; security</h2>
+                <label for="current">Current password</label>
+                <input type="password" id="current" name="current" autocomplete="current-password" required>
+                <label for="new">New password</label>
+                <input type="password" id="new" name="new" autocomplete="new-password" minlength="8" maxlength="1024" required>
+                <button type="submit" class="report-btn">Update password</button>
+            </form>
+        </main>
+
+    </div>
+
+    <script>
+        lucide.createIcons();
+    </script>
+    <script src="app.js?v=20261206-admin-settings-1" defer></script>
+</body>
+</html>

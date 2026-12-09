@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kalinisan - Report Details</title>
+    <link rel="stylesheet" href="../css/style.css?v=20261206-report-comments-1">
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+
+<body>
+
+    <div class="app-container">
+
+        <aside class="sidebar">
+
+            
+            <div class="sidebar-logo">
+                <img src="../assets/logokalinisan.png" alt="Kalinisan Logo">
+                <div class="brand-text">
+                    <h2>KALINISAN</h2>
+                    <p>Tayo ang Solusyon!</p>
+                </div>
+            </div>
+
+            
+            <nav class="sidebar-nav">
+                <p class="nav-heading">ADMIN MENU</p>
+                <a href="admin-dashboard.html" class="nav-link">
+                    <i data-lucide="layout-dashboard"></i>
+                    <span>Dashboard</span>
+                </a>
+                <a href="admin-reports.html" class="nav-link active">
+                    <i data-lucide="clipboard-list"></i>
+                    <span>Reports</span>
+                </a>
+                <a href="admin-announcements.html" class="nav-link">
+                    <i data-lucide="megaphone"></i>
+                    <span>Announcements</span>
+                </a>
+                <a href="admin-schedule.html" class="nav-link">
+                    <i data-lucide="calendar-days"></i>
+                    <span>Collection Schedule</span>
+                </a>
+                <a href="admin-users.html" class="nav-link">
+                    <i data-lucide="users-round"></i>
+                    <span>Manage Accounts</span>
+                </a>
+            </nav>
+
+            <div class="sidebar-account admin-sidebar-account">
+                <p class="nav-heading">ACCOUNT</p>
+                <a href="admin-profile.html" class="nav-link">
+                    <i data-lucide="user-round"></i>
+                    <span>My Profile</span>
+                </a>
+                <a href="admin-settings.html" class="nav-link">
+                    <i data-lucide="settings"></i>
+                    <span>Settings</span>
+                </a>
+
+                <a href="login.html" class="nav-link logout">
+                    <i data-lucide="log-out"></i>
+                    <span>Logout</span>
+                </a>
+            </div>
+
+        </aside>
+
+        
+        <main class="main-content">
+
+            <div class="dashboard-header">
+                <div class="welcome-text">
+                    <h1>Report details</h1>
+                    <p>Report details and status.</p>
+                </div>
+            </div>
+
+            <section class="report-detail-layout">
+                <div class="report-detail-main">
+                    <div class="content-card detail form">
+                        <p>Loading report details...</p>
+                    </div>
+
+                    <form id="report-status-form" class="content-card form" action="admin-reports.html" method="get">
+                        <label for="status">Update status</label>
+                        <select id="status" name="status">
+                            <option>Pending</option>
+                            <option>Under Review</option>
+                            <option>Resolved</option>
+                        </select>
+                        <button type="submit" class="report-btn">Update status</button>
+                    </form>
+
+                    <p class="report-detail-actions"><a href="admin-reports.html" class="btn">Back to reports</a> <a href="admin-reports.html" class="btn danger">Delete report</a></p>
+                </div>
+
+                <aside class="content-card report-comments-panel" aria-labelledby="report-comments-heading">
+                    <div class="report-comments-header">
+                        <h2 id="report-comments-heading">Comments to resident</h2>
+                    <form id="admin-report-comment-form" class="report-comment-form" action="../api.php?action=add-report-comment" method="post">
+                        <input type="hidden" id="report-comment-report-id" name="id">
+                        <label for="report-comment-message">Write a comment</label>
+                        <textarea id="report-comment-message" name="message" rows="4" maxlength="2000" placeholder="Thank you for submitting your report!" required></textarea>
+                        <p id="report-comment-feedback" class="report-comment-feedback" role="status" aria-live="polite" hidden></p>
+                        <button type="submit" class="report-btn">Send comment</button>
+                    </form>
+                </aside>
+            </section>
+
+        </main>
+
+    </div>
+
+    <script>
+        lucide.createIcons();
+    </script>
+    <script src="app.js?v=20261206-report-comments-1" defer></script>
+</body>
+</html>

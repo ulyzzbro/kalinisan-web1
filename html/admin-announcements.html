@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kalinisan - Manage Announcements</title>
+    <link rel="stylesheet" href="../css/style.css?v=20261206-admin-sidebar-3">
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+
+<body class="admin-announcements-page">
+
+    <div class="app-container">
+
+        <aside class="sidebar">
+
+            <div class="sidebar-logo">
+                <img src="../assets/logokalinisan.png" alt="Kalinisan Logo">
+                <div class="brand-text">
+                    <h2>KALINISAN</h2>
+                    <p>Tayo ang Solusyon!</p>
+                </div>
+            </div>
+
+            <nav class="sidebar-nav">
+                <p class="nav-heading">ADMIN MENU</p>
+                <a href="admin-dashboard.html" class="nav-link">
+                    <i data-lucide="layout-dashboard"></i>
+                    <span>Dashboard</span>
+                </a>
+                <a href="admin-reports.html" class="nav-link">
+                    <i data-lucide="clipboard-list"></i>
+                    <span>Reports</span>
+                </a>
+                <a href="admin-announcements.html" class="nav-link active">
+                    <i data-lucide="megaphone"></i>
+                    <span>Announcements</span>
+                </a>
+                <a href="admin-schedule.html" class="nav-link">
+                    <i data-lucide="calendar-days"></i>
+                    <span>Collection Schedule</span>
+                </a>
+                <a href="admin-users.html" class="nav-link">
+                    <i data-lucide="users-round"></i>
+                    <span>Manage Accounts</span>
+                </a>
+            </nav>
+
+            <div class="sidebar-account admin-sidebar-account">
+                <p class="nav-heading">ACCOUNT</p>
+                <a href="admin-profile.html" class="nav-link">
+                    <i data-lucide="user-round"></i>
+                    <span>My Profile</span>
+                </a>
+                <a href="admin-settings.html" class="nav-link">
+                    <i data-lucide="settings"></i>
+                    <span>Settings</span>
+                </a>
+                <a href="login.html" class="nav-link logout">
+                    <i data-lucide="log-out"></i>
+                    <span>Logout</span>
+                </a>
+            </div>
+
+        </aside>
+
+        <main class="main-content">
+
+            <div class="dashboard-header">
+                <div class="welcome-text">
+                    <h1>Announcements</h1>
+                    <p>Keep residents informed about barangay news and upcoming activities.</p>
+                </div>
+            </div>
+
+            <p id="announcement-submit-status" class="form-success" role="status" aria-live="polite" hidden></p>
+
+            <section class="admin-announcement-compose" aria-label="Create an announcement">
+                <form class="content-card form wide admin-announcement-form" id="announcement-form" action="admin-announcements.html" method="get" enctype="multipart/form-data">
+                    <div class="admin-form-heading">
+                        <span class="admin-quick-icon"><i data-lucide="megaphone"></i></span>
+                        <div>
+                            <h2>Create a community update</h2>
+                            <p>Choose an announcement or schedule a clean-up event for residents.</p>
+                        </div>
+                    </div>
+                    <div class="admin-announcement-fields">
+                        <div>
+                            <label for="type">Type</label>
+                            <select id="type" name="type">
+                                <option value="general">General announcement</option>
+                                <option value="cleanup">Clean-up event</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label for="title">Title</label>
+                            <input type="text" id="title" name="title" maxlength="180" placeholder="Give residents a clear headline" required>
+                        </div>
+                        <div class="admin-announcement-field-full">
+                            <label for="description">Description</label>
+                            <textarea id="description" name="description" maxlength="5000" rows="4" placeholder="Share the details residents need to know..." required></textarea>
+                        </div>
+                        <div class="form-row event-fields admin-announcement-field-full" id="event-fields" hidden>
+                            <div>
+                                <label for="place">Place</label>
+                                <div class="address-picker address-picker-stacked">
+                                    <div class="address-picker-controls">
+                                        <input type="text" id="place" name="place" maxlength="255" placeholder="Where will it take place?">
+                                        <button type="button" class="address-picker-toggle" aria-expanded="false">Pick on map</button>
+                                    </div>
+                                    <div class="address-picker-panel" hidden>
+                                        <div class="address-picker-map" role="application" aria-label="Map centered on Barangay Calero to select the event location"></div>
+                                        <p class="address-picker-status" role="status" aria-live="polite">Click the map to pin an event location in Barangay Calero, Jose Panganiban.</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div>
+                                <label for="date">Date</label>
+                                <input type="date" id="date" name="date">
+                            </div>
+                            <div>
+                                <label for="time">Time</label>
+                                <input type="time" id="time" name="time">
+                            </div>
+                        </div>
+                        <div class="admin-announcement-field-full">
+                            <p class="admin-photo-field-label">Photos (optional)</p>
+                            <div class="admin-photo-upload">
+                                <label class="admin-photo-picker" for="announcement-photos">
+                                    <span class="admin-photo-picker-icon"><i data-lucide="image-plus"></i></span>
+                                    <span class="admin-photo-picker-copy">
+                                        <strong>Add photos to this post</strong>
+                                        <small>JPEG, PNG, or WebP · up to 5 photos, 5 MB each</small>
+                                    </span>
+                                    <span class="admin-photo-picker-button">Select photos</span>
+                                </label>
+                                <input class="sr-only admin-photo-input" type="file" id="announcement-photos" name="announcement_photos[]" accept="image/jpeg,image/png,image/webp" multiple aria-describedby="announcement-photo-help announcement-photo-error">
+                                <small class="admin-photo-help" id="announcement-photo-help">Optional photos help residents understand what to expect.</small>
+                                <p class="admin-photo-error" id="announcement-photo-error" role="alert" hidden></p>
+                                <div class="admin-photo-previews" id="announcement-photo-previews" hidden></div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="admin-announcement-form-footer">
+                        <p><i data-lucide="info"></i> Review the preview before publishing.</p>
+                        <button type="submit" class="report-btn" id="announcement-submit">
+                            <i data-lucide="send"></i>
+                            <span>Publish announcement</span>
+                        </button>
+                    </div>
+                </form>
+
+                <aside class="admin-announcement-preview" aria-labelledby="announcement-preview-heading">
+                    <div class="admin-preview-heading">
+                        <div>
+                            <p class="admin-preview-eyebrow"><span></span> LIVE PREVIEW</p>
+                            <h2 id="announcement-preview-heading">Resident view</h2>
+                        </div>
+                        <i data-lucide="panels-top-left"></i>
+                    </div>
+                    <article class="admin-preview-card" id="announcement-preview">
+                        <div class="admin-preview-card-top">
+                            <span class="admin-preview-icon"><i data-lucide="megaphone"></i></span>
+                            <span class="announcement-type general" id="preview-type">Announcement</span>
+                        </div>
+                        <h3 id="preview-title">Your announcement title</h3>
+                        <p id="preview-description">Your message will appear here as residents read the update.</p>
+                        <div class="admin-preview-photo-gallery" id="announcement-preview-photos" hidden></div>
+                        <div class="admin-preview-event" id="preview-event" hidden>
+                            <p><i data-lucide="calendar-days"></i><span id="preview-date">Choose an event date and time</span></p>
+                            <p><i data-lucide="map-pin"></i><span id="preview-place">Add an event location</span></p>
+                        </div>
+                        <div class="admin-preview-footer">
+                            <i data-lucide="clock-3"></i>
+                            <span>Posted just now</span>
+                        </div>
+                    </article>
+                    <p class="admin-preview-note"><i data-lucide="eye"></i> This is a preview; it will be shared after you publish.</p>
+                </aside>
+            </section>
+
+            <div class="admin-list-heading admin-announcement-list-heading">
+                <div>
+                    <h2>Posted announcements</h2>
+                    <p>Manage active and archived resident updates.</p>
+                </div>
+                <span class="admin-count-pill" id="admin-announcement-count">Loading...</span>
+            </div>
+
+            <form class="admin-announcement-search" id="announcement-search-form" role="search">
+                <label class="sr-only" for="announcement-search">Search announcements, events, or locations</label>
+                <span class="admin-search-field">
+                    <i data-lucide="search" aria-hidden="true"></i>
+                    <input type="search" id="announcement-search" name="q" placeholder="Search title, message, or location">
+                </span>
+                <button type="submit" class="btn fill">Search</button>
+                <button type="button" class="btn" id="clear-announcement-search">Clear</button>
+            </form>
+
+            <nav class="tabs announcement-status-tabs" aria-label="Announcement status">
+                <a href="admin-announcements.html" class="on">Active</a>
+                <a href="admin-announcements.html?archived=1">Archived</a>
+            </nav>
+
+            <p class="muted announcement-filter-label">Show by type</p>
+            <nav class="tabs announcement-type-tabs" aria-label="Announcement type">
+                <a href="admin-announcements.html" class="on">All</a>
+                <a href="admin-announcements.html?type=general">Announcements</a>
+                <a href="admin-announcements.html?type=cleanup">Clean-up events</a>
+            </nav>
+
+            <div class="content-card admin-announcement-list" id="announcement-list">
+                <p class="empty">Loading announcements...</p>
+            </div>
+            <nav class="announcement-pagination" id="announcement-pagination" aria-label="Announcement pages" hidden>
+                <p id="announcement-pagination-summary">Showing 0 of 0 items</p>
+                <div>
+                    <button class="btn" type="button" id="announcement-page-previous" data-announcement-page="1">Previous</button>
+                    <span id="announcement-page-label">Page 1 of 1</span>
+                    <button class="btn" type="button" id="announcement-page-next" data-announcement-page="1">Next</button>
+                </div>
+            </nav>
+
+        </main>
+
+    </div>
+
+    <script>
+        lucide.createIcons();
+    </script>
+    <script src="app.js?v=20261205-content-arrival-1" defer></script>
+</body>
+</html>

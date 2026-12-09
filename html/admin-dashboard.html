@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kalinisan - Admin Dashboard</title>
+    <link rel="stylesheet" href="../css/style.css?v=20261206-admin-sidebar-3">
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+
+<body class="admin-dashboard-page">
+
+    <div class="app-container">
+
+        <aside class="sidebar">
+
+            <div class="sidebar-logo">
+                <img src="../assets/logokalinisan.png" alt="Kalinisan Logo">
+                <div class="brand-text">
+                    <h2>KALINISAN</h2>
+                    <p>Tayo ang Solusyon!</p>
+                </div>
+            </div>
+
+            <nav class="sidebar-nav">
+                <p class="nav-heading">ADMIN MENU</p>
+                <a href="admin-dashboard.html" class="nav-link active">
+                    <i data-lucide="layout-dashboard"></i>
+                    <span>Dashboard</span>
+                </a>
+                <a href="admin-reports.html" class="nav-link">
+                    <i data-lucide="clipboard-list"></i>
+                    <span>Reports</span>
+                </a>
+                <a href="admin-announcements.html" class="nav-link">
+                    <i data-lucide="megaphone"></i>
+                    <span>Announcements</span>
+                </a>
+                <a href="admin-schedule.html" class="nav-link">
+                    <i data-lucide="calendar-days"></i>
+                    <span>Collection Schedule</span>
+                </a>
+                <a href="admin-users.html" class="nav-link">
+                    <i data-lucide="users-round"></i>
+                    <span>Manage Accounts</span>
+                </a>
+            </nav>
+
+            <div class="sidebar-account admin-sidebar-account">
+                <p class="nav-heading">ACCOUNT</p>
+                <a href="admin-profile.html" class="nav-link">
+                    <i data-lucide="user-round"></i>
+                    <span>My Profile</span>
+                </a>
+                <a href="admin-settings.html" class="nav-link">
+                    <i data-lucide="settings"></i>
+                    <span>Settings</span>
+                </a>
+                <a href="login.html" class="nav-link logout">
+                    <i data-lucide="log-out"></i>
+                    <span>Logout</span>
+                </a>
+            </div>
+
+        </aside>
+
+        <main class="main-content">
+
+            <div class="dashboard-header">
+                <div class="welcome-text">
+                    <h1>Barangay Dashboard</h1>
+                    <p>A quick view of resident reports, community activities, and collection services.</p>
+                </div>
+                <a href="admin-announcements.html" class="report-btn">
+                    <i data-lucide="plus"></i>
+                    New Announcement
+                </a>
+            </div>
+
+            <section class="dashboard-stats">
+                <a href="admin-reports.html?status=Pending" class="stat-card admin-stat-link" aria-label="View pending reports">
+                    <div class="stat-icon orange">
+                        <i data-lucide="clock"></i>
+                    </div>
+                    <div>
+                        <p>Pending reports</p>
+                        <h2>0</h2>
+                    </div>
+                </a>
+
+                <a href="admin-reports.html?status=Under%20Review" class="stat-card admin-stat-link" aria-label="View reports under review">
+                    <div class="stat-icon blue">
+                        <i data-lucide="search"></i>
+                    </div>
+                    <div>
+                        <p>Under review</p>
+                        <h2>0</h2>
+                    </div>
+                </a>
+
+                <a href="admin-reports.html?status=Resolved" class="stat-card admin-stat-link" aria-label="View resolved reports">
+                    <div class="stat-icon green">
+                        <i data-lucide="check-circle"></i>
+                    </div>
+                    <div>
+                        <p>Resolved</p>
+                        <h2>0</h2>
+                    </div>
+                </a>
+
+                <a href="admin-reports.html" class="stat-card admin-stat-link" aria-label="View all reports">
+                    <div class="stat-icon purple">
+                        <i data-lucide="clipboard-list"></i>
+                    </div>
+                    <div>
+                        <p>Total Reports</p>
+                        <h2>0</h2>
+                    </div>
+                </a>
+
+                <div class="stat-card">
+                    <div class="stat-icon blue">
+                        <i data-lucide="users"></i>
+                    </div>
+                    <div>
+                        <p>Resident accounts</p>
+                        <h2>0</h2>
+                    </div>
+                </div>
+
+                <a href="admin-announcements.html?type=cleanup" class="stat-card admin-stat-link" aria-label="View upcoming clean-up activities">
+                    <div class="stat-icon green">
+                        <i data-lucide="sprout"></i>
+                    </div>
+                    <div>
+                        <p>Upcoming clean-ups</p>
+                        <h2>0</h2>
+                    </div>
+                </a>
+            </section>
+
+            <section class="admin-quick-actions" aria-label="Quick actions">
+                <a href="admin-reports.html?status=Pending" class="admin-quick-action">
+                    <span class="admin-quick-icon urgent"><i data-lucide="inbox"></i></span>
+                    <span><strong>Review pending reports</strong><small><span id="quick-pending-count">0</span> awaiting action</small></span>
+                    <i class="admin-quick-arrow" data-lucide="arrow-right"></i>
+                </a>
+                <a href="admin-announcements.html#announcement-form" class="admin-quick-action">
+                    <span class="admin-quick-icon"><i data-lucide="megaphone"></i></span>
+                    <span><strong>Post an announcement</strong><small>Share news with residents</small></span>
+                    <i class="admin-quick-arrow" data-lucide="arrow-right"></i>
+                </a>
+                <a href="admin-schedule.html" class="admin-quick-action">
+                    <span class="admin-quick-icon schedule"><i data-lucide="calendar-plus"></i></span>
+                    <span><strong>Manage collections</strong><small>Review or add pickup dates</small></span>
+                    <i class="admin-quick-arrow" data-lucide="arrow-right"></i>
+                </a>
+            </section>
+
+            <section class="dashboard-content admin-dashboard-content">
+
+                <div class="content-card admin-dashboard-card" id="admin-dashboard-reports">
+                    <div class="card-header">
+                        <div>
+                            <h3>Report queue</h3>
+                            <p>Pending and in-review reports first.</p>
+                        </div>
+                    <a href="admin-reports.html">View All</a>
+                    </div>
+
+                    <p class="empty">Loading reports...</p>
+                </div>
+
+                <div class="content-card admin-dashboard-card" id="admin-upcoming-collections">
+                    <div class="card-header">
+                        <div>
+                            <h3>Upcoming Collections</h3>
+                            <p>Next scheduled waste pickups.</p>
+                        </div>
+                    <a href="admin-schedule.html">Manage</a>
+                    </div>
+
+                    <p class="empty">Loading collection schedules...</p>
+                </div>
+
+                <div class="content-card admin-dashboard-card" id="admin-upcoming-activities">
+                    <div class="card-header">
+                        <div>
+                            <h3>Upcoming clean-ups</h3>
+                            <p>Community activities on the calendar.</p>
+                        </div>
+                        <a href="admin-announcements.html?type=cleanup">Manage</a>
+                    </div>
+                    <p class="empty">Loading community events...</p>
+                </div>
+
+            </section>
+
+        </main>
+
+    </div>
+
+    <script>
+        lucide.createIcons();
+    </script>
+    <script src="app.js?v=20261205-content-arrival-1" defer></script>
+</body>
+</html>

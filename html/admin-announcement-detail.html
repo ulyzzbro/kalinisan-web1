@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kalinisan - Announcement Details</title>
+    <link rel="stylesheet" href="../css/style.css?v=20261206-admin-sidebar-3">
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+
+<body>
+    <div class="app-container">
+        <aside class="sidebar">
+            <div class="sidebar-logo">
+                <img src="../assets/logokalinisan.png" alt="Kalinisan Logo">
+                <div class="brand-text">
+                    <h2>KALINISAN</h2>
+                    <p>Tayo ang Solusyon!</p>
+                </div>
+            </div>
+
+            <nav class="sidebar-nav">
+                <p class="nav-heading">ADMIN MENU</p>
+                <a href="admin-dashboard.html" class="nav-link">
+                    <i data-lucide="layout-dashboard"></i>
+                    <span>Dashboard</span>
+                </a>
+                <a href="admin-reports.html" class="nav-link">
+                    <i data-lucide="clipboard-list"></i>
+                    <span>Reports</span>
+                </a>
+                <a href="admin-announcements.html" class="nav-link active">
+                    <i data-lucide="megaphone"></i>
+                    <span>Announcements</span>
+                </a>
+                <a href="admin-schedule.html" class="nav-link">
+                    <i data-lucide="calendar-days"></i>
+                    <span>Collection Schedule</span>
+                </a>
+                <a href="admin-users.html" class="nav-link">
+                    <i data-lucide="users-round"></i>
+                    <span>Manage Accounts</span>
+                </a>
+            </nav>
+
+            <div class="sidebar-account admin-sidebar-account">
+                <p class="nav-heading">ACCOUNT</p>
+                <a href="admin-profile.html" class="nav-link">
+                    <i data-lucide="user-round"></i>
+                    <span>My Profile</span>
+                </a>
+                <a href="admin-settings.html" class="nav-link">
+                    <i data-lucide="settings"></i>
+                    <span>Settings</span>
+                </a>
+                <a href="../api.php?action=logout" class="nav-link logout">
+                    <i data-lucide="log-out"></i>
+                    <span>Logout</span>
+                </a>
+            </div>
+        </aside>
+
+        <main class="main-content announcement-detail-page">
+            <div class="announcement-detail-toolbar">
+                <a href="admin-announcements.html" class="announcement-detail-back">
+                    <i data-lucide="arrow-left"></i>
+                    <span>Back to announcements</span>
+                </a>
+                <div class="announcement-detail-actions">
+                    <a id="edit-announcement-link" href="admin-announcement-edit.html" class="btn fill announcement-detail-edit">
+                        <i data-lucide="pencil"></i>
+                        <span>Edit announcement</span>
+                    </a>
+                    <form id="complete-cleanup-event-form" action="../api.php?action=complete-cleanup-event" method="post" hidden>
+                        <input type="hidden" name="id">
+                        <button type="submit" class="btn fill announcement-detail-complete">
+                            <i data-lucide="circle-check"></i>
+                            <span>Mark completed</span>
+                        </button>
+                    </form>
+                    <form id="delete-announcement-form" action="../api.php?action=delete-announcement" method="post">
+                        <input type="hidden" name="id">
+                        <button type="submit" class="btn danger announcement-detail-delete">
+                            <i data-lucide="trash-2"></i>
+                            <span>Delete</span>
+                        </button>
+                    </form>
+                </div>
+            </div>
+
+            <div class="dashboard-header">
+                <div class="welcome-text">
+                    <h1 id="announcement-detail-page-title">Announcement details</h1>
+                    <p>Review the post, event information, and attached photos.</p>
+                </div>
+            </div>
+
+            <p id="announcement-detail-status" class="form-success" role="status" aria-live="polite" hidden></p>
+            <div class="content-card announcement-detail-card" id="announcement-details">
+                <p>Loading announcement details...</p>
+            </div>
+        </main>
+    </div>
+
+    <script>
+        lucide.createIcons();
+    </script>
+    <script src="app.js?v=20261205-content-arrival-1" defer></script>
+</body>
+</html>

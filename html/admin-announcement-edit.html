@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kalinisan - Edit Announcement</title>
+    <link rel="stylesheet" href="../css/style.css?v=20261206-admin-sidebar-3">
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+
+<body>
+    <div class="app-container">
+        <aside class="sidebar">
+            <div class="sidebar-logo">
+                <img src="../assets/logokalinisan.png" alt="Kalinisan Logo">
+                <div class="brand-text">
+                    <h2>KALINISAN</h2>
+                    <p>Tayo ang Solusyon!</p>
+                </div>
+            </div>
+
+            <nav class="sidebar-nav">
+                <p class="nav-heading">ADMIN MENU</p>
+                <a href="admin-dashboard.html" class="nav-link">
+                    <i data-lucide="layout-dashboard"></i>
+                    <span>Dashboard</span>
+                </a>
+                <a href="admin-reports.html" class="nav-link">
+                    <i data-lucide="clipboard-list"></i>
+                    <span>Reports</span>
+                </a>
+                <a href="admin-announcements.html" class="nav-link active">
+                    <i data-lucide="megaphone"></i>
+                    <span>Announcements</span>
+                </a>
+                <a href="admin-schedule.html" class="nav-link">
+                    <i data-lucide="calendar-days"></i>
+                    <span>Collection Schedule</span>
+                </a>
+                <a href="admin-users.html" class="nav-link">
+                    <i data-lucide="users-round"></i>
+                    <span>Manage Accounts</span>
+                </a>
+            </nav>
+
+            <div class="sidebar-account admin-sidebar-account">
+                <p class="nav-heading">ACCOUNT</p>
+                <a href="admin-profile.html" class="nav-link">
+                    <i data-lucide="user-round"></i>
+                    <span>My Profile</span>
+                </a>
+                <a href="admin-settings.html" class="nav-link">
+                    <i data-lucide="settings"></i>
+                    <span>Settings</span>
+                </a>
+                <a href="../api.php?action=logout" class="nav-link logout">
+                    <i data-lucide="log-out"></i>
+                    <span>Logout</span>
+                </a>
+            </div>
+        </aside>
+
+        <main class="main-content">
+            <div class="dashboard-header">
+                <div class="welcome-text">
+                    <h1>Edit posted item</h1>
+                    <p>Update an announcement or clean-up event.</p>
+                </div>
+            </div>
+
+            <p id="announcement-edit-status" class="form-success" role="status" aria-live="polite" hidden></p>
+            <form class="content-card form wide admin-announcement-form" id="edit-announcement-form" action="../api.php?action=update-announcement" method="post" enctype="multipart/form-data">
+                <input type="hidden" name="id">
+
+                <label for="type">Type</label>
+                <select id="type" name="type" required>
+                    <option value="general">Announcement</option>
+                    <option value="cleanup">Clean-up event</option>
+                </select>
+
+                <label for="title">Title</label>
+                <input type="text" id="title" name="title" maxlength="180" required>
+
+                <label for="description">Description</label>
+                <textarea id="description" name="description" rows="4" maxlength="5000" required></textarea>
+
+                <div class="admin-existing-photo-section">
+                    <p class="admin-photo-field-label">Current photos</p>
+                    <div id="existing-announcement-photos">
+                        <p class="muted">Loading current photos...</p>
+                    </div>
+                    <p class="muted">Current photos will be kept. Add up to 5 photos in total.</p>
+                    <div class="admin-photo-upload">
+                        <label class="admin-photo-picker" for="announcement-photos">
+                            <span class="admin-photo-picker-icon"><i data-lucide="image-plus"></i></span>
+                            <span class="admin-photo-picker-copy">
+                                <strong>Add more photos</strong>
+                                <small>JPEG, PNG, or WebP · 5 MB each</small>
+                            </span>
+                            <span class="admin-photo-picker-button">Select photos</span>
+                        </label>
+                        <input class="sr-only admin-photo-input" type="file" id="announcement-photos" name="announcement_photos[]" accept="image/jpeg,image/png,image/webp" multiple aria-describedby="announcement-photo-help announcement-photo-error">
+                        <small class="admin-photo-help" id="announcement-photo-help">Up to 5 photos per post.</small>
+                        <p class="admin-photo-error" id="announcement-photo-error" role="alert" hidden></p>
+                        <div class="admin-photo-previews" id="announcement-photo-previews" hidden></div>
+                    </div>
+                </div>
+
+                <div class="form-row event-fields" id="event-fields" hidden>
+                    <div>
+                        <label for="place">Place</label>
+                        <div class="address-picker address-picker-stacked">
+                            <div class="address-picker-controls">
+                                <input type="text" id="place" name="place" maxlength="255">
+                                <button type="button" class="address-picker-toggle" aria-expanded="false">Pick on map</button>
+                            </div>
+                            <div class="address-picker-panel" hidden>
+                                <div class="address-picker-map" role="application" aria-label="Map centered on Barangay Calero to select the event location"></div>
+                                <p class="address-picker-status" role="status" aria-live="polite">Click the map to pin an event location in Barangay Calero, Jose Panganiban.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div>
+                        <label for="date">Date</label>
+                        <input type="date" id="date" name="date">
+                    </div>
+                    <div>
+                        <label for="time">Time</label>
+                        <input type="time" id="time" name="time">
+                    </div>
+                </div>
+
+                <button type="submit" class="report-btn">Save changes</button>
+            </form>
+
+            <p class="report-detail-actions">
+                <a id="cancel-announcement-edit" href="admin-announcements.html" class="btn">Cancel</a>
+            </p>
+        </main>
+    </div>
+
+    <script>
+        lucide.createIcons();
+    </script>
+    <script src="app.js?v=20261205-content-arrival-1" defer></script>
+</body>
+</html>

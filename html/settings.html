@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kalinisan - Settings</title>
+    <link rel="stylesheet" href="../css/style.css?v=20261206-notification-badge-1">
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+
+<body>
+
+    <div class="app-container">
+
+        <aside class="sidebar">
+
+            
+            <div class="sidebar-logo">
+                <img src="../assets/logokalinisan.png" alt="Kalinisan Logo">
+                <div class="brand-text">
+                    <h2>KALINISAN</h2>
+                    <p>Tayo ang Solusyon!</p>
+                </div>
+            </div>
+
+            
+            <nav class="sidebar-nav">
+                <p class="nav-heading">MAIN MENU</p>
+                <a href="index.html" class="nav-link">
+                    <i data-lucide="layout-dashboard"></i>
+                    <span>Dashboard</span>
+                </a>
+                <a href="my-reports.html" class="nav-link">
+                    <i data-lucide="clipboard-list"></i>
+                    <span>My Reports</span>
+                </a>
+                <a href="cleanup-activities.html" class="nav-link">
+                    <i data-lucide="sprout"></i>
+                    <span>Cleanup Activities</span>
+                </a>
+                <a href="schedule.html" class="nav-link">
+                    <i data-lucide="calendar-days"></i>
+                    <span>Collection Schedule</span>
+                </a>
+                <a href="waste-guide.html" class="nav-link">
+                    <i data-lucide="recycle"></i>
+                    <span>Waste Segregation Guide</span>
+                </a>
+                <a href="announcements.html" class="nav-link">
+                    <i data-lucide="megaphone"></i>
+                    <span>Announcements</span>
+                </a>
+                <a href="notifications.html" class="nav-link">
+                    <i data-lucide="bell"></i>
+                    <span>Notifications</span>
+                </a>
+            </nav>
+
+            
+            <div class="sidebar-account">
+                <p class="nav-heading">ACCOUNT</p>
+                <a href="profile.html" class="nav-link">
+                    <i data-lucide="user-round"></i>
+                    <span>My Profile</span>
+                </a>
+                <a href="settings.html" class="nav-link active">
+                    <i data-lucide="settings"></i>
+                    <span>Settings</span>
+                </a>
+                <a href="login.html" class="nav-link logout">
+                    <i data-lucide="log-out"></i>
+                    <span>Logout</span>
+                </a>
+            </div>
+
+        </aside>
+
+        
+        <main class="main-content">
+
+            <div class="dashboard-header">
+                <div class="welcome-text">
+                    <h1>Settings</h1>
+                    <p>Manage your account.</p>
+                </div>
+            </div>
+
+            <form id="user-preferences-form" class="settings-form" action="settings.html" method="post">
+                <section class="content-card settings-card">
+                    <h2>Notifications</h2>
+                    <p class="muted">Choose which new in-app notifications you receive.</p>
+                    <div class="settings-options">
+                        <label class="settings-option">
+                            <span><strong>Report updates</strong><small>When a report is submitted or its status changes.</small></span>
+                            <input type="checkbox" name="report_updates" value="1" checked>
+                        </label>
+                        <label class="settings-option">
+                            <span><strong>Announcements</strong><small>When the barangay posts an announcement.</small></span>
+                            <input type="checkbox" name="announcement_updates" value="1" checked>
+                        </label>
+                        <label class="settings-option">
+                            <span><strong>Clean-up activities</strong><small>When clean-up activities are posted or joined.</small></span>
+                            <input type="checkbox" name="activity_updates" value="1" checked>
+                        </label>
+                    </div>
+                </section>
+
+                <section class="content-card settings-card settings-display">
+                    <div>
+                        <h2>Appearance</h2>
+                        <p class="muted">Choose a theme for this browser.</p>
+                    </div>
+                    <div class="settings-select">
+                        <label for="settings-theme">Theme</label>
+                        <select id="settings-theme" name="theme">
+                            <option value="light">Light</option>
+                            <option value="dark">Dark</option>
+                        </select>
+                    </div>
+                </section>
+
+                <section class="content-card settings-card settings-display">
+                    <div>
+                        <h2>Accessibility</h2>
+                        <p class="muted">Adjust text size across the site.</p>
+                    </div>
+                    <div class="settings-select">
+                        <label for="settings-text-size">Text size</label>
+                        <select id="settings-text-size" name="text_size">
+                            <option value="normal">Standard</option>
+                            <option value="large">Large</option>
+                        </select>
+                    </div>
+                </section>
+
+                <p id="settings-feedback" class="settings-feedback" role="status" aria-live="polite" hidden></p>
+            </form>
+
+            <form id="password-form" class="content-card form settings-password-form" action="settings.html" method="get">
+                <h2>Password &amp; security</h2>
+                <label for="current">Current password</label>
+                <input type="password" id="current" name="current" autocomplete="current-password" required>
+                <label for="new">New password</label>
+                <input type="password" id="new" name="new" autocomplete="new-password" minlength="8" maxlength="1024" required>
+                <button type="submit" class="report-btn">Update password</button>
+            </form>
+
+        </main>
+
+    </div>
+
+    <script>
+        lucide.createIcons();
+    </script>
+    <script src="app.js?v=20261206-notification-badge-1" defer></script>
+</body>
+</html>

@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kalinisan - Manage User Accounts</title>
+    <link rel="stylesheet" href="../css/style.css?v=20261206-admin-sidebar-3">
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+
+<body>
+    <div class="app-container">
+        <aside class="sidebar">
+            <div class="sidebar-logo">
+                <img src="../assets/logokalinisan.png" alt="Kalinisan Logo">
+                <div class="brand-text">
+                    <h2>KALINISAN</h2>
+                    <p>Tayo ang Solusyon!</p>
+                </div>
+            </div>
+
+            <nav class="sidebar-nav">
+                <p class="nav-heading">ADMIN MENU</p>
+                <a href="admin-dashboard.html" class="nav-link">
+                    <i data-lucide="layout-dashboard"></i>
+                    <span>Dashboard</span>
+                </a>
+                <a href="admin-reports.html" class="nav-link">
+                    <i data-lucide="clipboard-list"></i>
+                    <span>Reports</span>
+                </a>
+                <a href="admin-announcements.html" class="nav-link">
+                    <i data-lucide="megaphone"></i>
+                    <span>Announcements</span>
+                </a>
+                <a href="admin-schedule.html" class="nav-link">
+                    <i data-lucide="calendar-days"></i>
+                    <span>Collection Schedule</span>
+                </a>
+                <a href="admin-users.html" class="nav-link active">
+                    <i data-lucide="users-round"></i>
+                    <span>Manage Accounts</span>
+                </a>
+            </nav>
+
+            <div class="sidebar-account admin-sidebar-account">
+                <p class="nav-heading">ACCOUNT</p>
+                <a href="admin-profile.html" class="nav-link">
+                    <i data-lucide="user-round"></i>
+                    <span>My Profile</span>
+                </a>
+                <a href="admin-settings.html" class="nav-link">
+                    <i data-lucide="settings"></i>
+                    <span>Settings</span>
+                </a>
+                <a href="../api.php?action=logout" class="nav-link logout">
+                    <i data-lucide="log-out"></i>
+                    <span>Logout</span>
+                </a>
+            </div>
+        </aside>
+
+        <main class="main-content">
+            <div class="dashboard-header">
+                <div class="welcome-text">
+                    <h1>Manage user accounts</h1>
+                    <p>Create and update resident or administrator accounts, and deactivate or reactivate access.</p>
+                </div>
+            </div>
+
+            <p class="user-management-message" id="user-management-message" role="status" aria-live="polite" hidden></p>
+
+            <section class="admin-user-stats" aria-label="Account totals">
+                <article class="content-card admin-user-stat">
+                    <span class="admin-user-stat-icon"><i data-lucide="users-round"></i></span>
+                    <div><p>Total accounts</p><strong id="user-count-total">—</strong></div>
+                </article>
+                <article class="content-card admin-user-stat">
+                    <span class="admin-user-stat-icon active"><i data-lucide="user-check"></i></span>
+                    <div><p>Active accounts</p><strong id="user-count-active">—</strong></div>
+                </article>
+                <article class="content-card admin-user-stat">
+                    <span class="admin-user-stat-icon inactive"><i data-lucide="user-round-x"></i></span>
+                    <div><p>Inactive accounts</p><strong id="user-count-inactive">—</strong></div>
+                </article>
+            </section>
+
+            <form class="admin-user-search" id="admin-user-search" action="admin-users.html" method="get">
+                <label class="sr-only" for="user-search-query">Search by name, username, email, or mobile</label>
+                <span class="admin-search-field">
+                    <i data-lucide="search" aria-hidden="true"></i>
+                    <input type="search" id="user-search-query" name="q" placeholder="Search name, username, email, or mobile">
+                </span>
+                <label class="sr-only" for="user-role-filter">Account role</label>
+                <select id="user-role-filter" name="role">
+                    <option value="all">All roles</option>
+                    <option value="resident">Residents</option>
+                    <option value="admin">Administrators</option>
+                </select>
+                <label class="sr-only" for="user-status-filter">Account status</label>
+                <select id="user-status-filter" name="status">
+                    <option value="all">All statuses</option>
+                    <option value="active">Active</option>
+                    <option value="inactive">Inactive</option>
+                </select>
+                <button type="submit" class="btn fill">Search</button>
+                <a class="btn" id="clear-user-search" href="admin-users.html">Clear</a>
+            </form>
+
+            <div class="admin-user-layout">
+                <section class="content-card admin-user-editor" aria-labelledby="user-form-title">
+                    <div class="card-header">
+                        <div>
+                            <h2 id="user-form-title">Create an account</h2>
+                            <p id="user-form-description">Set an initial password and share it with the account holder securely.</p>
+                        </div>
+                    </div>
+                    <form id="user-account-form" action="admin-users.html" method="post">
+                        <input type="hidden" name="id" value="0">
+                        <div class="user-form-grid">
+                            <label class="admin-user-field user-form-wide" for="user-full-name">
+                                Full name
+                                <input type="text" id="user-full-name" name="full_name" maxlength="120" autocomplete="name" required>
+                            </label>
+                            <label class="admin-user-field" for="user-username">
+                                Username
+                                <input type="text" id="user-username" name="username" maxlength="40" autocomplete="username" required>
+                            </label>
+                            <label class="admin-user-field" for="user-role">
+                                Role
+                                <select id="user-role" name="role" required>
+                                    <option value="resident">Resident</option>
+                                    <option value="admin">Administrator</option>
+                                </select>
+                            </label>
+                            <label class="admin-user-field user-form-wide" for="user-email">
+                                Email
+                                <input type="email" id="user-email" name="email" maxlength="190" autocomplete="email" required>
+                            </label>
+                            <label class="admin-user-field" for="user-mobile">
+                                Mobile number
+                                <input type="tel" id="user-mobile" name="mobile" maxlength="30" autocomplete="tel" required>
+                            </label>
+                            <div class="admin-user-field user-form-wide">
+                                <label for="user-address">Address</label>
+                                <div class="address-picker">
+                                    <div class="address-picker-controls">
+                                        <input type="text" id="user-address" name="address" maxlength="255" autocomplete="street-address" required>
+                                        <button type="button" class="address-picker-toggle" aria-expanded="false">Pick on map</button>
+                                    </div>
+                                    <div class="address-picker-panel" hidden>
+                                        <div class="address-picker-map" role="application" aria-label="Map centered on Barangay Calero to select the account address"></div>
+                                        <p class="address-picker-status" role="status" aria-live="polite">Click the map to pin an address in Barangay Calero, Jose Panganiban.</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <label class="admin-user-field user-form-wide" for="user-password">
+                                <span id="user-password-label">Initial password</span>
+                                <input type="password" id="user-password" name="password" minlength="8" maxlength="1024" autocomplete="new-password" required>
+                            </label>
+                        </div>
+                        <p class="admin-user-password-help" id="user-password-help">Use at least 8 characters. The password is stored as a hash.</p>
+                        <div class="admin-user-form-actions">
+                            <button type="submit" class="btn fill" id="user-form-submit">Create account</button>
+                            <button type="button" class="btn" id="cancel-user-edit" hidden>Cancel edit</button>
+                        </div>
+                    </form>
+                </section>
+
+                <section class="admin-user-results" aria-labelledby="user-list-title">
+                    <div class="admin-list-heading">
+                        <div>
+                            <h2 id="user-list-title">Accounts</h2>
+                            <p id="user-list-summary">Loading accounts...</p>
+                        </div>
+                    </div>
+                    <div class="content-card admin-user-list" id="admin-user-list" aria-live="polite">
+                        <p class="empty">Loading accounts...</p>
+                    </div>
+                    <nav class="announcement-pagination" id="user-pagination" aria-label="Account pages" hidden></nav>
+                </section>
+            </div>
+        </main>
+    </div>
+
+    <script>
+        lucide.createIcons();
+    </script>
+    <script src="app.js?v=20261205-content-arrival-1" defer></script>
+</body>
+</html>

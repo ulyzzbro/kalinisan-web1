@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kalinisan - Collection Schedule</title>
+    <link rel="stylesheet" href="../css/style.css?v=20261206-admin-sidebar-3">
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+
+<body>
+
+    <div class="app-container">
+
+        <aside class="sidebar">
+
+            
+            <div class="sidebar-logo">
+                <img src="../assets/logokalinisan.png" alt="Kalinisan Logo">
+                <div class="brand-text">
+                    <h2>KALINISAN</h2>
+                    <p>Tayo ang Solusyon!</p>
+                </div>
+            </div>
+
+            
+            <nav class="sidebar-nav">
+                <p class="nav-heading">ADMIN MENU</p>
+                <a href="admin-dashboard.html" class="nav-link">
+                    <i data-lucide="layout-dashboard"></i>
+                    <span>Dashboard</span>
+                </a>
+                <a href="admin-reports.html" class="nav-link">
+                    <i data-lucide="clipboard-list"></i>
+                    <span>Reports</span>
+                </a>
+                <a href="admin-announcements.html" class="nav-link">
+                    <i data-lucide="megaphone"></i>
+                    <span>Announcements</span>
+                </a>
+                <a href="admin-schedule.html" class="nav-link active">
+                    <i data-lucide="calendar-days"></i>
+                    <span>Collection Schedule</span>
+                </a>
+                <a href="admin-users.html" class="nav-link">
+                    <i data-lucide="users-round"></i>
+                    <span>Manage Accounts</span>
+                </a>
+            </nav>
+
+            <div class="sidebar-account admin-sidebar-account">
+                <p class="nav-heading">ACCOUNT</p>
+                <a href="admin-profile.html" class="nav-link">
+                    <i data-lucide="user-round"></i>
+                    <span>My Profile</span>
+                </a>
+                <a href="admin-settings.html" class="nav-link">
+                    <i data-lucide="settings"></i>
+                    <span>Settings</span>
+                </a>
+                <a href="login.html" class="nav-link logout">
+                    <i data-lucide="log-out"></i>
+                    <span>Logout</span>
+                </a>
+            </div>
+
+        </aside>
+
+        
+        <main class="main-content">
+
+            <div class="dashboard-header">
+                <div class="welcome-text">
+                    <h1>Collection Schedule</h1>
+                    <p>View collection days and manage pickups.</p>
+                </div>
+                <button class="report-btn" id="show-schedule-form" type="button" aria-controls="collection-form" aria-expanded="false">
+                    <i data-lucide="plus"></i>
+                    Add collection schedule
+                </button>
+            </div>
+
+            <form class="content-card form wide schedule-form" id="collection-form" action="admin-schedule.html" method="get" hidden>
+                <div class="schedule-form-heading">
+                    <h2>Add collection</h2>
+                    <button class="icon-button" id="cancel-schedule" type="button" aria-label="Cancel adding collection">
+                        <i data-lucide="x"></i>
+                    </button>
+                </div>
+                <div class="form-row">
+                    <div>
+                        <label for="type">Waste type</label>
+                        <select id="type" name="type">
+                            <option>Biodegradable Waste</option>
+                            <option>Non-biodegradable Waste</option>
+                            <option>Recyclable Waste</option>
+                            <option>Hazardous Waste</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label for="place">Place</label>
+                        <div class="address-picker address-picker-stacked">
+                            <div class="address-picker-controls">
+                                <input type="text" id="place" name="place" placeholder="Enter collection location" required>
+                                <button type="button" class="address-picker-toggle" aria-expanded="false">Pick on map</button>
+                            </div>
+                            <div class="address-picker-panel" hidden>
+                                <div class="address-picker-map" role="application" aria-label="Map centered on Barangay Calero to select the collection location"></div>
+                                <p class="address-picker-status" role="status" aria-live="polite">Click the map to pin a collection location in Barangay Calero, Jose Panganiban.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div>
+                        <label for="date">Date</label>
+                        <input type="date" id="date" name="date" required>
+                    </div>
+                    <div>
+                        <label for="time">Time</label>
+                        <input type="time" id="time" name="time" required>
+                    </div>
+                </div>
+                <div class="row schedule-form-actions">
+                    <button type="submit" class="report-btn">Add collection</button>
+                    <button class="btn" id="dismiss-schedule" type="button">Cancel</button>
+                </div>
+            </form>
+
+            <section class="schedule-calendar content-card" aria-label="Collection calendar">
+                <div class="schedule-calendar-header">
+                    <div>
+                        <p class="muted">Collection calendar</p>
+                        <h2 id="schedule-month">Loading...</h2>
+                    </div>
+                    <div class="schedule-calendar-controls">
+                        <button class="icon-button" id="previous-week" type="button" aria-label="Previous week">
+                            <i data-lucide="chevron-left"></i>
+                        </button>
+                        <button class="btn" id="schedule-today" type="button">Today</button>
+                        <button class="icon-button" id="next-week" type="button" aria-label="Next week">
+                            <i data-lucide="chevron-right"></i>
+                        </button>
+                        <label class="schedule-date-picker" aria-label="Choose a date">
+                            <i data-lucide="calendar-days"></i>
+                            <input id="calendar-selected-date" type="date" aria-label="Choose a date">
+                        </label>
+                    </div>
+                </div>
+                <div class="schedule-week" id="schedule-week" role="group" aria-label="Select a collection day"></div>
+            </section>
+
+            <section class="schedule-day-section">
+                <div class="schedule-list-heading">
+                    <h2 class="section-title" id="schedule-day-title">Today's Collections</h2>
+                    <button class="btn" id="schedule-show-all" type="button" aria-controls="schedule-list" aria-pressed="false">Show all schedules</button>
+                </div>
+                <div class="schedule-list" id="schedule-list" aria-live="polite">
+                    <p class="empty">Loading collection schedules...</p>
+                </div>
+            </section>
+
+        </main>
+
+    </div>
+
+    <script>
+        lucide.createIcons();
+    </script>
+    <script src="app.js?v=20261205-content-arrival-1" defer></script>
+</body>
+</html>

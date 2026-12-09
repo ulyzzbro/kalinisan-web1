@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kalinisan - My Reports</title>
+    <link rel="stylesheet" href="../css/style.css?v=20261206-notification-badge-1">
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+
+<body>
+
+    <div class="app-container">
+
+        <aside class="sidebar">
+
+            
+            <div class="sidebar-logo">
+                <img src="../assets/logokalinisan.png" alt="Kalinisan Logo">
+                <div class="brand-text">
+                    <h2>KALINISAN</h2>
+                    <p>Tayo ang Solusyon!</p>
+                </div>
+            </div>
+
+            
+            <nav class="sidebar-nav">
+                <p class="nav-heading">MAIN MENU</p>
+                <a href="index.html" class="nav-link">
+                    <i data-lucide="layout-dashboard"></i>
+                    <span>Dashboard</span>
+                </a>
+                <a href="my-reports.html" class="nav-link active">
+                    <i data-lucide="clipboard-list"></i>
+                    <span>My Reports</span>
+                </a>
+                <a href="cleanup-activities.html" class="nav-link">
+                    <i data-lucide="sprout"></i>
+                    <span>Cleanup Activities</span>
+                </a>
+                <a href="schedule.html" class="nav-link">
+                    <i data-lucide="calendar-days"></i>
+                    <span>Collection Schedule</span>
+                </a>
+                <a href="waste-guide.html" class="nav-link">
+                    <i data-lucide="recycle"></i>
+                    <span>Waste Segregation Guide</span>
+                </a>
+                <a href="announcements.html" class="nav-link">
+                    <i data-lucide="megaphone"></i>
+                    <span>Announcements</span>
+                </a>
+                <a href="notifications.html" class="nav-link">
+                    <i data-lucide="bell"></i>
+                    <span>Notifications</span>
+                </a>
+            </nav>
+
+            
+            <div class="sidebar-account">
+                <p class="nav-heading">ACCOUNT</p>
+                <a href="profile.html" class="nav-link">
+                    <i data-lucide="user-round"></i>
+                    <span>My Profile</span>
+                </a>
+                <a href="settings.html" class="nav-link">
+                    <i data-lucide="settings"></i>
+                    <span>Settings</span>
+                </a>
+                <a href="login.html" class="nav-link logout">
+                    <i data-lucide="log-out"></i>
+                    <span>Logout</span>
+                </a>
+            </div>
+
+        </aside>
+
+        
+        <main class="main-content">
+
+            <div class="dashboard-header">
+                <div class="welcome-text">
+                    <h1>My Reports</h1>
+                    <p>Track everything you submitted. Click a report to view its details.</p>
+                </div>
+                <a href="submit-report.html" class="report-btn">
+                    <i data-lucide="plus"></i>
+                    New Report
+                </a>
+            </div>
+
+            <section class="notice-hero reports-hero">
+                <div class="notice-hero-icon"><i data-lucide="clipboard-check"></i></div>
+                <div class="notice-hero-copy">
+                    <p class="notice-eyebrow">YOUR REPORT TRACKER</p>
+                    <h2>Every report, all in one place</h2>
+                    <p>Check progress, revisit details, and stay up to date on the issues you’ve reported.</p>
+                </div>
+                <span class="notice-count" id="my-reports-count">Loading...</span>
+            </section>
+
+            <nav class="tabs report-status-tabs" aria-label="Filter reports by status">
+                <a href="my-reports.html" class="on">All</a>
+                <a href="my-reports.html?status=Pending">Pending</a>
+                <a href="my-reports.html?status=Under%20Review">Under Review</a>
+                <a href="my-reports.html?status=Resolved">Resolved</a>
+            </nav>
+
+            <div class="notice-section-heading report-list-heading">
+                <div>
+                    <h2>Your submitted reports</h2>
+                    <p>Open any report to see its full details</p>
+                </div>
+            </div>
+            <div class="resident-report-grid" id="report-list" aria-live="polite">
+                <div class="feed-empty-state">
+                    <span class="feed-empty-icon"><i data-lucide="loader-circle"></i></span>
+                    <p>Loading your reports...</p>
+                </div>
+            </div>
+
+        </main>
+
+    </div>
+
+    <script>
+        lucide.createIcons();
+    </script>
+    <script src="app.js?v=20261206-notification-badge-1" defer></script>
+</body>
+</html>

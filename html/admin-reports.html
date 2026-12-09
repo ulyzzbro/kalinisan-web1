@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kalinisan - Reports Database</title>
+    <link rel="stylesheet" href="../css/style.css?v=20261206-admin-sidebar-3">
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+
+<body class="admin-reports-page">
+
+    <div class="app-container">
+
+        <aside class="sidebar">
+
+            
+            <div class="sidebar-logo">
+                <img src="../assets/logokalinisan.png" alt="Kalinisan Logo">
+                <div class="brand-text">
+                    <h2>KALINISAN</h2>
+                    <p>Tayo ang Solusyon!</p>
+                </div>
+            </div>
+
+            
+            <nav class="sidebar-nav">
+                <p class="nav-heading">ADMIN MENU</p>
+                <a href="admin-dashboard.html" class="nav-link">
+                    <i data-lucide="layout-dashboard"></i>
+                    <span>Dashboard</span>
+                </a>
+                <a href="admin-reports.html" class="nav-link active">
+                    <i data-lucide="clipboard-list"></i>
+                    <span>Reports</span>
+                </a>
+                <a href="admin-announcements.html" class="nav-link">
+                    <i data-lucide="megaphone"></i>
+                    <span>Announcements</span>
+                </a>
+                <a href="admin-schedule.html" class="nav-link">
+                    <i data-lucide="calendar-days"></i>
+                    <span>Collection Schedule</span>
+                </a>
+                <a href="admin-users.html" class="nav-link">
+                    <i data-lucide="users-round"></i>
+                    <span>Manage Accounts</span>
+                </a>
+            </nav>
+
+            <div class="sidebar-account admin-sidebar-account">
+                <p class="nav-heading">ACCOUNT</p>
+                <a href="admin-profile.html" class="nav-link">
+                    <i data-lucide="user-round"></i>
+                    <span>My Profile</span>
+                </a>
+                <a href="admin-settings.html" class="nav-link">
+                    <i data-lucide="settings"></i>
+                    <span>Settings</span>
+                </a>
+                <a href="login.html" class="nav-link logout">
+                    <i data-lucide="log-out"></i>
+                    <span>Logout</span>
+                </a>
+            </div>
+
+        </aside>
+
+        
+        <main class="main-content">
+
+            <div class="dashboard-header">
+                <div class="welcome-text">
+                    <h1>Reports Database</h1>
+                    <p>Prioritize incoming reports and track follow-up through resolution.</p>
+                </div>
+            </div>
+
+            <form action="admin-reports.html" method="get" class="admin-report-search">
+                <label class="sr-only" for="report-search">Search reports by category, location, or resident</label>
+                <span class="admin-search-field">
+                    <i data-lucide="search" aria-hidden="true"></i>
+                    <input type="search" id="report-search" name="q" placeholder="Search category, location, or resident">
+                </span>
+                <button type="submit" class="btn fill">Search reports</button>
+            </form>
+
+            <nav class="tabs admin-report-tabs" aria-label="Filter reports by status">
+                <a href="admin-reports.html" class="on">All</a>
+                <a href="admin-reports.html?status=Pending">Pending</a>
+                <a href="admin-reports.html?status=Under%20Review">Under Review</a>
+                <a href="admin-reports.html?status=Resolved">Resolved</a>
+            </nav>
+
+            <div class="admin-list-heading">
+                <div>
+                    <h2>Resident reports</h2>
+                    <p>Open a report to review details and update its status.</p>
+                </div>
+                <span class="admin-count-pill" id="admin-report-count">Loading...</span>
+            </div>
+
+            <div class="content-card admin-report-list" id="admin-report-list">
+                <p class="empty">Loading reports...</p>
+            </div>
+
+        </main>
+
+    </div>
+
+    <script>
+        lucide.createIcons();
+    </script>
+    <script src="app.js?v=20261205-content-arrival-1" defer></script>
+</body>
+</html>

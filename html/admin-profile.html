@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kalinisan - Admin Profile</title>
+    <link rel="stylesheet" href="../css/style.css?v=20261206-admin-sidebar-3">
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+
+<body class="admin-profile-page">
+
+    <div class="app-container">
+
+        <aside class="sidebar">
+
+            
+            <div class="sidebar-logo">
+                <img src="../assets/logokalinisan.png" alt="Kalinisan Logo">
+                <div class="brand-text">
+                    <h2>KALINISAN</h2>
+                    <p>Tayo ang Solusyon!</p>
+                </div>
+            </div>
+
+            
+            <nav class="sidebar-nav">
+                <p class="nav-heading">ADMIN MENU</p>
+                <a href="admin-dashboard.html" class="nav-link">
+                    <i data-lucide="layout-dashboard"></i>
+                    <span>Dashboard</span>
+                </a>
+                <a href="admin-reports.html" class="nav-link">
+                    <i data-lucide="clipboard-list"></i>
+                    <span>Reports</span>
+                </a>
+                <a href="admin-announcements.html" class="nav-link">
+                    <i data-lucide="megaphone"></i>
+                    <span>Announcements</span>
+                </a>
+                <a href="admin-schedule.html" class="nav-link">
+                    <i data-lucide="calendar-days"></i>
+                    <span>Collection Schedule</span>
+                </a>
+                <a href="admin-users.html" class="nav-link">
+                    <i data-lucide="users-round"></i>
+                    <span>Manage Accounts</span>
+                </a>
+            </nav>
+
+            
+            <div class="sidebar-account admin-sidebar-account">
+                <p class="nav-heading">ACCOUNT</p>
+                <a href="admin-profile.html" class="nav-link active">
+                    <i data-lucide="user-round"></i>
+                    <span>My Profile</span>
+                </a>
+                <a href="admin-settings.html" class="nav-link">
+                    <i data-lucide="settings"></i>
+                    <span>Settings</span>
+                </a>
+                <a href="login.html" class="nav-link logout">
+                    <i data-lucide="log-out"></i>
+                    <span>Logout</span>
+                </a>
+            </div>
+
+        </aside>
+
+        
+        <main class="main-content admin-profile-content">
+
+            <div class="dashboard-header">
+                <div class="welcome-text">
+                    <h1>My Profile</h1>
+                    <p>Manage your administrator details and account security.</p>
+                </div>
+            </div>
+
+            <section class="content-card admin-profile-hero" aria-label="Administrator profile">
+                <form class="profile-photo-form admin-profile-photo-form" action="admin-profile.html" method="post" enctype="multipart/form-data">
+                    <input class="profile-file-input" type="file" id="profile-photo-file" name="avatar" accept="image/jpeg,image/png,image/webp" aria-describedby="admin-profile-photo-hint">
+                </form>
+                <label class="admin-profile-avatar profile-avatar profile-avatar-trigger" id="profile-avatar" for="profile-photo-file" aria-label="Choose a profile photo" title="Click to change your profile photo">
+                    <img id="profile-photo-image" alt="" hidden>
+                    <span class="profile-avatar-initials" id="profile-avatar-initials">A</span>
+                    <span class="profile-avatar-camera"><i data-lucide="camera"></i></span>
+                </label>
+                <div class="admin-profile-identity">
+                    <p class="admin-profile-eyebrow">ADMINISTRATOR ACCOUNT</p>
+                    <h2 id="admin-profile-name">Loading profile...</h2>
+                    <p id="admin-profile-email">Loading email...</p>
+                    <p class="admin-profile-photo-hint" id="admin-profile-photo-hint">Click your avatar to change it · JPEG, PNG or WebP up to 5 MB</p>
+                </div>
+                <span class="admin-profile-role"><i data-lucide="shield-check"></i> Administrator</span>
+            </section>
+
+            <div class="admin-profile-grid">
+                <section class="content-card admin-profile-card" aria-labelledby="admin-profile-details-title">
+                    <div class="admin-profile-card-heading">
+                        <span class="admin-profile-card-icon"><i data-lucide="contact-round"></i></span>
+                        <div>
+                            <h2 id="admin-profile-details-title">Account details</h2>
+                            <p>Your administrator account information.</p>
+                        </div>
+                    </div>
+                    <div class="admin-profile-details">
+                        <div class="admin-profile-detail">
+                            <span class="admin-profile-detail-icon"><i data-lucide="at-sign"></i></span>
+                            <span><small>Username</small><strong id="admin-profile-username">Loading...</strong></span>
+                        </div>
+                        <div class="admin-profile-detail">
+                            <span class="admin-profile-detail-icon"><i data-lucide="mail"></i></span>
+                            <span><small>Email address</small><strong id="admin-profile-detail-email">Loading...</strong></span>
+                        </div>
+                        <div class="admin-profile-detail">
+                            <span class="admin-profile-detail-icon"><i data-lucide="phone"></i></span>
+                            <span><small>Mobile number</small><strong id="admin-profile-mobile">Loading...</strong></span>
+                        </div>
+                    </div>
+                </section>
+
+            </div>
+
+            <div class="admin-profile-signout">
+                <span><i data-lucide="log-out"></i> Finished managing your account?</span>
+                <a href="../api.php?action=logout" class="btn danger"><i data-lucide="log-out"></i> Sign out</a>
+            </div>
+
+        </main>
+
+    </div>
+
+    <script>
+        lucide.createIcons();
+    </script>
+    <script src="app.js?v=20261205-content-arrival-1" defer></script>
+</body>
+</html>

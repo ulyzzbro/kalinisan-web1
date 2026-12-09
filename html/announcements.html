@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kalinisan - Announcements</title>
+    <link rel="stylesheet" href="../css/style.css?v=20261206-notification-badge-1">
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+
+<body>
+
+    <div class="app-container">
+
+        <aside class="sidebar">
+
+            
+            <div class="sidebar-logo">
+                <img src="../assets/logokalinisan.png" alt="Kalinisan Logo">
+                <div class="brand-text">
+                    <h2>KALINISAN</h2>
+                    <p>Tayo ang Solusyon!</p>
+                </div>
+            </div>
+
+            
+            <nav class="sidebar-nav">
+                <p class="nav-heading">MAIN MENU</p>
+                <a href="index.html" class="nav-link">
+                    <i data-lucide="layout-dashboard"></i>
+                    <span>Dashboard</span>
+                </a>
+                <a href="my-reports.html" class="nav-link">
+                    <i data-lucide="clipboard-list"></i>
+                    <span>My Reports</span>
+                </a>
+                <a href="cleanup-activities.html" class="nav-link">
+                    <i data-lucide="sprout"></i>
+                    <span>Cleanup Activities</span>
+                </a>
+                <a href="schedule.html" class="nav-link">
+                    <i data-lucide="calendar-days"></i>
+                    <span>Collection Schedule</span>
+                </a>
+                <a href="waste-guide.html" class="nav-link">
+                    <i data-lucide="recycle"></i>
+                    <span>Waste Segregation Guide</span>
+                </a>
+                <a href="announcements.html" class="nav-link active">
+                    <i data-lucide="megaphone"></i>
+                    <span>Announcements</span>
+                </a>
+                <a href="notifications.html" class="nav-link">
+                    <i data-lucide="bell"></i>
+                    <span>Notifications</span>
+                </a>
+            </nav>
+
+            
+            <div class="sidebar-account">
+                <p class="nav-heading">ACCOUNT</p>
+                <a href="profile.html" class="nav-link">
+                    <i data-lucide="user-round"></i>
+                    <span>My Profile</span>
+                </a>
+                <a href="settings.html" class="nav-link">
+                    <i data-lucide="settings"></i>
+                    <span>Settings</span>
+                </a>
+                <a href="login.html" class="nav-link logout">
+                    <i data-lucide="log-out"></i>
+                    <span>Logout</span>
+                </a>
+            </div>
+
+        </aside>
+
+        
+        <main class="main-content">
+
+            <div class="dashboard-header">
+                <div class="welcome-text">
+                    <h1>Announcements</h1>
+                    <p>News and notices from the barangay office.</p>
+                </div>
+            </div>
+
+            <section class="notice-hero announcements-hero">
+                <div class="notice-hero-icon"><i data-lucide="megaphone"></i></div>
+                <div class="notice-hero-copy">
+                    <p class="notice-eyebrow">COMMUNITY BULLETIN</p>
+                    <h2>What’s happening in your community</h2>
+                    <p>Stay informed about local notices and upcoming clean-up activities.</p>
+                </div>
+                <span class="notice-count" id="announcement-count">Loading...</span>
+            </section>
+
+            <div class="notice-section-heading announcement-list-heading">
+                <div>
+                    <h2>Latest updates</h2>
+                    <p>News and activities from your barangay</p>
+                </div>
+            </div>
+            <div class="grid announcements-grid" id="announcement-list" aria-live="polite">
+                <p class="empty">Loading announcements...</p>
+            </div>
+            <nav class="announcement-pagination" id="announcement-pagination" aria-label="Announcement pages" hidden>
+                <p id="announcement-pagination-summary">Showing 0 of 0 items</p>
+                <div>
+                    <button class="btn" type="button" id="announcement-page-previous" data-announcement-page="1">Previous</button>
+                    <span id="announcement-page-label">Page 1 of 1</span>
+                    <button class="btn" type="button" id="announcement-page-next" data-announcement-page="1">Next</button>
+                </div>
+            </nav>
+
+        </main>
+
+    </div>
+
+    <script>
+        lucide.createIcons();
+    </script>
+    <script src="app.js?v=20261206-notification-badge-1" defer></script>
+</body>
+</html>
