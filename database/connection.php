@@ -1,6 +1,6 @@
-
 <?php
 declare(strict_types=1);
+
 
 $databaseUrl = getenv('DATABASE_URL');
 
